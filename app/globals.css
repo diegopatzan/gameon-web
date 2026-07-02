@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-night text-foreground antialiased;
+  font-feature-settings: "ss01", "cv01";
+}
+
+/* Números alineados (contadores, referencias) */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .text-glow {
+    text-shadow: 0 0 18px rgba(57, 255, 20, 0.45);
+  }
+
+  /* Textura de grid del hero */
+  .bg-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .hairline {
+    @apply border border-hair;
+  }
+
+  .footer-link {
+    @apply w-fit text-sm text-muted transition-colors hover:text-neon;
+  }
+
+  /* Botón principal */
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 rounded-card bg-neon px-6 py-3
+      font-semibold text-ink transition-[transform,box-shadow] duration-200
+      hover:shadow-neon active:scale-[0.98] focus-visible:outline-none
+      focus-visible:ring-2 focus-visible:ring-neon focus-visible:ring-offset-2
+      focus-visible:ring-offset-night disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-card border border-hair
+      bg-transparent px-6 py-3 font-medium text-foreground transition-colors duration-200
+      hover:border-neon/60 hover:text-neon focus-visible:outline-none
+      focus-visible:ring-2 focus-visible:ring-neon focus-visible:ring-offset-2
+      focus-visible:ring-offset-night disabled:opacity-50 disabled:pointer-events-none;
+  }
+}
+
+/* Respetar "reducir movimiento" del sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
