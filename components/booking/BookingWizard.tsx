@@ -102,7 +102,7 @@ function Success({ booking }: { booking: CreateBookingResponse }) {
       {/* QR con la referencia: el personal lo escanea al llegar. Fondo claro
           para que la pistola lo lea bien. */}
       <div className="mx-auto mt-6 w-fit rounded-card bg-white p-4">
-        <QRCodeSVG value={booking.reference} size={160} />
+        <QRCodeSVG value={booking.qrUrl ?? booking.reference} size={160} />
       </div>
       <p className="mt-3 text-muted">
         Tu referencia es{" "}

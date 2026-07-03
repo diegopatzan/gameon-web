@@ -67,6 +67,8 @@ export interface CreateBookingResponse {
   bookingId: string;
   /** Referencia legible para el cliente (p.ej. "GO-000123") */
   reference: string;
+  /** URL del resumen de la reserva; es lo que codifica el QR. */
+  qrUrl?: string;
   status: "confirmed" | "pending";
 }
 
