@@ -1,7 +1,7 @@
 export function About() {
   const stats = [
     { value: "09", label: "Salas interactivas" },
-    { value: "1-5", label: "Jugadores por sala" },
+    { value: "1-6", label: "Jugadores por sala" },
     { value: "100%", label: "Cuerpo en movimiento" },
   ];
 

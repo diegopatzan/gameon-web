@@ -28,7 +28,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease, delay: 0.05 }}
-          className="mt-6 max-w-4xl text-balance font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl md:text-7xl"
+          className="mt-6 max-w-3xl text-balance font-display text-4xl font-bold leading-[0.92] tracking-tight sm:text-6xl md:text-7xl"
         >
           Salas interactivas diseñadas para{" "}
           <span className="text-neon text-glow">moverte</span>, competir y reír.

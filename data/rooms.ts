@@ -38,6 +38,6 @@ export const ROOMS: Room[] = [
 // Reglas del circuito (una reserva = un grupo). Los topes reales los valida
 // también Odoo; acá están para la UI.
 export const CIRCUIT = {
-  maxPerBooking: 5, // personas máximo por reserva
+  maxPerBooking: 6, // personas máximo por reserva
   slotsPerHour: 9, // reservas máximo por hora (capacity del recurso en Odoo)
 } as const;

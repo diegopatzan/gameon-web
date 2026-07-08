@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { BookingWizard } from "@/components/booking/BookingWizard";
+import { ReservationFlow } from "@/components/booking/ReservationFlow";
 
 export const metadata = { title: "Reservar — GameOn" };
 
@@ -19,13 +19,7 @@ export default function ReservarPage() {
       </header>
 
       <section className="mx-auto max-w-2xl px-5 py-14">
-        <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Reserva tu turno</h1>
-        <p className="mt-2 text-muted">
-          Una hora de circuito completo. Elige fecha, horario y déjanos tus datos.
-        </p>
-        <div className="mt-10">
-          <BookingWizard />
-        </div>
+        <ReservationFlow />
       </section>
     </main>
   );

@@ -15,7 +15,7 @@ import { DetailsStep, type DetailsValue } from "./DetailsStep";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-export function BookingWizard() {
+export function BookingWizard({ onConfirmed }: { onConfirmed?: () => void } = {}) {
   const { submitBooking, bookingState } = useOdooBookings();
   const [step, setStep] = useState(0);
   const [date, setDate] = useState<string | null>(null);
@@ -25,7 +25,10 @@ export function BookingWizard() {
   async function handleDetails(value: DetailsValue) {
     if (!date || !time) return;
     const res = await submitBooking({ date, time, ...value });
-    if (res) setConfirmed(res);
+    if (res) {
+      setConfirmed(res);
+      onConfirmed?.();
+    }
   }
 
   if (confirmed) return <Success booking={confirmed} />;
@@ -107,7 +110,7 @@ function Success({ booking }: { booking: CreateBookingResponse }) {
       <p className="mt-3 text-muted">
         Tu referencia es{" "}
         <span className="tnum font-mono font-semibold text-neon">{booking.reference}</span>.
-        Mostrá este código al llegar a GameOn.
+        Muestra este código al llegar a GameOn.
       </p>
 
       <Link href={`/deslinde/${booking.bookingId}`} className="btn-ghost mt-6 w-full">

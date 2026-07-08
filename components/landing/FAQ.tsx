@@ -7,7 +7,7 @@ const FAQS: AccordionItem[] = [
   },
   {
     q: "¿Cuántas personas puedo llevar?",
-    a: "Cada reserva permite hasta 5 asistentes. Solo selecciona el número de personas al completar tu reserva.",
+    a: "Cada reserva permite hasta 6 asistentes. Solo selecciona el número de personas al completar tu reserva.",
   },
   {
     q: "¿Cuantas reservas se permiten por horario?",
